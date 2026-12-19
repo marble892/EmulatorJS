@@ -107,9 +107,6 @@ class EmulatorJS {
             if (!notWithPath && this.config.filePaths && typeof this.config.filePaths[path.split("/").pop()] === "string") {
                 path = this.config.filePaths[path.split("/").pop()];
             }
-            if (!notWithPath && !path.startsWith("blob:") && !path.startsWith("data:") && !path.endsWith("?raw")) {
-                path += path.includes("?") ? "&raw" : "?raw";
-            }
             let url;
             try { url = new URL(path) } catch(e) {};
             if (url && !["http:", "https:"].includes(url.protocol)) {
@@ -181,7 +178,7 @@ class EmulatorJS {
             console.warn("Using EmulatorJS beta. Not checking for updates. This instance may be out of date. Using stable is highly recommended unless you build and ship your own cores.");
             return;
         }
-        fetch("https://cdn.emulatorjs.org/stable/data/version.json?raw").then(response => {
+        fetch("https://cdn.emulatorjs.org/stable/data/version.json").then(response => {
             if (response.ok) {
                 response.text().then(body => {
                     let version = JSON.parse(body);
@@ -619,7 +616,7 @@ class EmulatorJS {
                 console.log("File not found, attemping to fetch from emulatorjs cdn.");
                 console.error("**THIS METHOD IS A FAILSAFE, AND NOT OFFICIALLY SUPPORTED. USE AT YOUR OWN RISK**");
                 let version = this.ejs_version.endsWith("-beta") ? "nightly" : this.ejs_version;
-                res = await this.downloadFile(`https://cdn.emulatorjs.org/${version}/data/${corePath}?raw`, (progress) => {
+                res = await this.downloadFile(`https://cdn.emulatorjs.org/${version}/data/${corePath}`, (progress) => {
                     this.textElem.innerText = this.localization("Download Game Core") + progress;
                 }, true, { responseType: "arraybuffer", method: "GET" });
                 if (res === -1) {
